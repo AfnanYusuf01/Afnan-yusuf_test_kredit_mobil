@@ -1,21 +1,27 @@
+
 # 🏦 IMS Finance - Premium Credit Management System
 
 > Aplikasi finansial profesional untuk menghitung angsuran kredit, monitoring jatuh tempo, dan simulasi denda keterlambatan.
 > **Dual Theme (Dark/Light)** | **Real-time Calculation** | **No Page Refresh** | **Fully Responsive**
+
+![Version](https://img.shields.io/badge/version-1.0.0-blue)
+![PHP](https://img.shields.io/badge/PHP-7.4+-777BB4)
+![License](https://img.shields.io/badge/license-MIT-green)
 
 ---
 
 ## 📌 Daftar Isi
 
 1. [Deskripsi Proyek](#deskripsi-proyek)
-2. [Jawaban Soal](#jawaban-soal)
-3. [Fitur Unggulan](#fitur-unggulan)
-4. [Teknologi yang Digunakan](#teknologi-yang-digunakan)
-5. [Struktur Proyek](#struktur-proyek)
-6. [Cara Instalasi](#cara-instalasi)
-7. [Panduan Penggunaan](#panduan-penggunaan)
-8. [Browser Support](#browser-support)
-9. [Lisensi](#lisensi)
+2. [Demo Aplikasi](#demo-aplikasi)
+3. [Jawaban Soal](#jawaban-soal)
+4. [Fitur Unggulan](#fitur-unggulan)
+5. [Teknologi yang Digunakan](#teknologi-yang-digunakan)
+6. [Struktur Proyek](#struktur-proyek)
+7. [Cara Instalasi](#cara-instalasi)
+8. [Panduan Penggunaan](#panduan-panduan-penggunaan)
+9. [Browser Support](#browser-support)
+10. [Lisensi](#lisensi)
 
 ---
 
@@ -36,6 +42,22 @@ Aplikasi ini menghitung:
 1. ✅ **Angsuran per bulan** yang harus dibayar Pak Sugus
 2. ✅ **Total angsuran yang sudah jatuh tempo** per 14 Agustus 2024
 3. ✅ **Denda keterlambatan** (0,1% per hari) untuk angsuran yang belum dibayar
+
+---
+
+## 🖼️ Demo Aplikasi
+
+### Tab 1: Kalkulator Kredit
+![Tab 1 - Kalkulator Kredit](assets/images/tab1.png)
+*Halaman utama untuk menghitung angsuran kredit dengan parameter yang dapat disesuaikan*
+
+### Tab 2: Jatuh Tempo
+![Tab 2 - Jatuh Tempo](assets/images/tab2.png)
+*Menampilkan total angsuran yang sudah jatuh tempo per 14 Agustus 2024*
+
+### Tab 3: Denda Keterlambatan
+![Tab 3 - Denda Keterlambatan](assets/images/tab3.png)
+*Menampilkan denda keterlambatan untuk angsuran yang belum dibayar*
 
 ---
 
@@ -68,6 +90,12 @@ Angsuran per Bulan = Total Pinjaman / Tenor
 
 > **Catatan:** Soal memberikan contoh tabel dengan nilai Rp 12.907.000. Perbedaan ini disebabkan oleh perbedaan asumsi bunga. Aplikasi kami menggunakan bunga 6% flat yang umum di industri, namun **user dapat mengubah bunga sesuai kebutuhan**.
 
+**Implementasi di Aplikasi:**
+- User dapat mengubah parameter (Harga, DP%, Tenor, Bunga)
+- Perhitungan dilakukan secara **real-time** (AJAX, tanpa refresh halaman)
+- Hasil ditampilkan dalam format Rupiah yang rapi
+- Nilai input tersimpan otomatis di LocalStorage
+
 ---
 
 ### Soal 2: Total Angsuran Jatuh Tempo
@@ -94,6 +122,11 @@ GROUP BY KONTRAK_NO, CLIENT_NAME;
 | AGR00001 | SUGUS | Rp 90.346.669 |
 
 **Penjelasan:** Angsuran ke-1 sampai ke-7 jatuh tempo pada atau sebelum 14 Agustus 2024. Total = 7 × Rp 12.906.667 = Rp 90.346.669
+
+**Implementasi di Aplikasi:**
+- Tabel dinamis yang berubah secara real-time saat parameter kredit diubah
+- Menampilkan jumlah angsuran dan total nominal
+- Informasi cutoff date (14 Agustus 2024) ditampilkan jelas
 
 ---
 
@@ -136,6 +169,12 @@ WHERE a.KONTRAK_NO = 'AGR00001'
 | Hari terlambat (26 Juli - 14 Agustus) | 20 hari |
 | **Total Denda** | 20 × Rp 12.907 = **Rp 258.133** |
 
+**Implementasi di Aplikasi:**
+- Perhitungan otomatis berdasarkan angsuran per bulan
+- Menampilkan tabel denda untuk desktop
+- Menampilkan card denda untuk mobile
+- Denda dihitung real-time saat parameter berubah
+
 ---
 
 ## ✨ Fitur Unggulan
@@ -152,6 +191,7 @@ WHERE a.KONTRAK_NO = 'AGR00001'
 | 📱 **Bottom Navigation** | Navigasi mobile nyaman di jempol |
 | ⬆️ **Floating Action Button** | Tombol scroll to top |
 | 💾 **Auto Save (LocalStorage)** | Input tersimpan otomatis |
+| 🖼️ **Dark & Light Mode** | Tampilan yang nyaman di mata |
 
 ---
 
@@ -177,6 +217,7 @@ WHERE a.KONTRAK_NO = 'AGR00001'
 kredit_mobil/
 │
 ├── index.php                 # Router (loader view)
+├── README.md                 # Dokumentasi
 │
 ├── views/
 │   └── kredit_view.php       # HTML Structure
@@ -184,10 +225,14 @@ kredit_mobil/
 ├── assets/
 │   ├── css/
 │   │   └── style.css         # ALL STYLES (Dark/Light)
-│   └── js/
-│       └── script.js         # ALL JAVASCRIPT
+│   ├── js/
+│   │   └── script.js         # ALL JAVASCRIPT
+│   └── images/
+│       ├── tab1.png          # Screenshot Tab 1
+│       ├── tab2.png          # Screenshot Tab 2
+│       └── tab3.png          # Screenshot Tab 3
 │
-└── README.md                 # Dokumentasi (file ini)
+└── .gitignore
 ```
 
 ---
@@ -201,13 +246,27 @@ kredit_mobil/
 ### Langkah-langkah
 
 ```bash
-# 1. Copy folder ke dalam htdocs
+# 1. Clone repository
+git clone https://github.com/AfnanYusuf01/Afnan-yusuf_test_kredit_mobil.git
+
+# 2. Copy folder ke dalam htdocs (XAMPP)
 C:\xampp\htdocs\kredit_mobil\
 
-# 2. Jalankan XAMPP -> Start Apache
+# 3. Jalankan XAMPP -> Start Apache
 
-# 3. Buka browser dan akses:
+# 4. Buka browser dan akses:
 http://localhost/kredit_mobil/
+```
+
+### Deploy ke Production (Railway/Render)
+
+```bash
+# Push ke GitHub
+git add .
+git commit -m "Update aplikasi"
+git push origin main
+
+# Kemudian deploy di Railway atau Render
 ```
 
 ---
@@ -255,6 +314,13 @@ http://localhost/kredit_mobil/
 
 ---
 
+## 👨‍💻 Author
+
+**Afnan Yusuf**
+- GitHub: [@AfnanYusuf01](https://github.com/AfnanYusuf01)
+
+---
+
 ## 🙏 Terima Kasih
 
 Aplikasi ini dikembangkan untuk memenuhi **Technical Test IMS Finance**.
@@ -272,10 +338,31 @@ Dibangun dengan fokus pada:
 
 ---
 
-## ✅ Cara Menggunakan
+## 📋 Langkah Selanjutnya
 
-1. **Copy** semua kode di atas (dari tanda ```markdown sampai ```)
-2. **Paste** ke file `README.md` di folder proyek Anda
-3. **Save** file
+### 1. Pastikan File Gambar Ada di Path yang Benar
 
-Selesai! README.md sudah lengkap dan siap digunakan.
+Buat folder `images` di dalam `assets`:
+
+```
+C:\xampp\htdocs\kredit_mobil\assets\images\
+├── tab1.png
+├── tab2.png
+└── tab3.png
+```
+
+### 2. Push Update ke GitHub
+
+```bash
+cd C:\xampp\htdocs\kredit_mobil
+git add .
+git commit -m "Update README dengan screenshot aplikasi"
+git push origin main
+```
+
+### 3. Hasil di GitHub
+
+Screenshot akan tampil di README.md dengan path:
+- `assets/images/tab1.png`
+- `assets/images/tab2.png`
+- `assets/images/tab3.png`
